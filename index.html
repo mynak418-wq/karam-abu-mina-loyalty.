@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة ولاء معرض كرم أبو مينا</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">KAM</div>
+      <div>
+        <h1 id="store-title">معرض كرم أبو مينا</h1>
+        <p id="store-subtitle">مفروشات • أجهزة • أدوات منزلية</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button id="tab-customer" class="tab-btn active" type="button">العميل</button>
+      <button id="tab-staff" class="tab-btn" type="button">الموظف / المدير</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- قسم العميل -->
+    <section id="customer-view">
+      <div class="hero-card">
+        <h2>بطاقة ولاء معرض كرم أبو مينا</h2>
+        <p>اجمع <strong id="goal-stamps-text">4</strong> أختام على مشترياتك واحصل على هديتك المميزة</p>
+        <div class="promo-banner">عروض المعرض مستمرة على المفروشات والأجهزة الكهربائية والأدوات المنزلية</div>
+      </div>
+
+      <!-- كيو آر كود للعملاء لفتح صفحة البطاقة والتسجيل -->
+      <div class="card center-box">
+        <h3>كود QR لفتح صفحة البطاقة</h3>
+        <p class="muted">امسح الكود لفتح صفحة إصدار واستعراض البطاقة</p>
+        <div id="join-qr-box" class="qr-box"></div>
+        <code id="join-url-text" class="token-label"></code>
+      </div>
+
+      <!-- تسجيل عميل جديد أو استخراج بطاقة -->
+      <div class="card">
+        <h3>إصدار أو استخراج بطاقة العميل</h3>
+        <form id="join-form" class="stack-form">
+          <input id="customer-name" type="text" placeholder="الاسم الكامل" required />
+          <input id="customer-email" type="email" placeholder="البريد الإلكتروني (اختياري)" />
+          <input id="customer-phone" type="tel" placeholder="رقم الموبايل" required />
+          <button type="submit" class="btn-primary">إصدار / فتح البطاقة</button>
+        </form>
+        <p id="join-msg" class="status-msg"></p>
+      </div>
+
+      <!-- بطاقة العميل الرقمية -->
+      <div id="customer-card-box" class="card loyalty-card hidden">
+        <div class="card-head">
+          <div>
+            <h3 id="card-customer-name"></h3>
+            <p id="card-customer-phone" class="muted"></p>
+            <p id="card-customer-email" class="muted"></p>
+          </div>
+          <span id="card-token-text" class="token-badge"></span>
+        </div>
+
+        <div class="stamps-grid" id="stamps-grid"></div>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span>الأختام الحالية</span>
+            <strong id="card-total-stamps">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span>الهدايا المتاحة</span>
+            <strong id="card-total-rewards">0</strong>
+          </div>
+        </div>
+
+        <div class="qr-wrapper">
+          <p class="muted">أظهر هذا الكود للكاشير لإضافة ختم أو صرف هدية</p>
+          <div id="customer-qr-box" class="qr-box"></div>
+        </div>
+      </div>
+
+      <!-- فحص القرب 100 متر -->
+      <div class="card">
+        <h3>تنبيه القرب من المعرض (نطاق 100 متر)</h3>
+        <p class="muted">تحقق من موقعك الحالي مقارنة بموقع معرض كرم أبو مينا</p>
+        <button id="btn-check-geo" type="button" class="btn-secondary">فحص القرب (100 متر)</button>
+        <div id="geo-result" class="geo-box">لم يتم فحص الموقع بعد.</div>
+      </div>
+    </section>
+
+    <!-- قسم الموظف / المدير -->
+    <section id="staff-view" class="hidden">
+      <div id="staff-login-box" class="card">
+        <h3>تسجيل دخول الموظف / المدير</h3>
+        <form id="staff-login-form" class="stack-form">
+          <input id="staff-username" type="text" placeholder="اسم المستخدم (admin أو cashier)" required />
+          <input id="staff-password" type="password" placeholder="كلمة السر" required />
+          <button type="submit" class="btn-primary">دخول</button>
+        </form>
+        <p id="staff-login-msg" class="status-msg"></p>
+      </div>
+
+      <div id="staff-panel" class="hidden">
+        <div class="card top-bar-card">
+          <div>
+            <h3 id="staff-welcome"></h3>
+            <p id="staff-role-badge" class="muted"></p>
+          </div>
+          <button id="btn-staff-logout" type="button" class="btn-outline">تسجيل خروج</button>
+        </div>
+
+        <!-- شاشة الكاشير: ختم وصرف هدية ومسح QR فقط -->
+        <div class="card">
+          <h3>شاشة الكاشير (إضافة ختم / صرف هدية)</h3>
+          <div class="scan-controls">
+            <button id="btn-start-scan" type="button" class="btn-secondary">فتح الكاميرا لمسح QR</button>
+            <button id="btn-stop-scan" type="button" class="btn-outline hidden">إيقاف الكاميرا</button>
+          </div>
+          <div id="qr-reader" class="qr-reader hidden"></div>
+
+          <form id="cashier-form" class="stack-form">
+            <input id="cashier-token" type="text" placeholder="كود البطاقة (مثال: KAM-1234ABCD) أو رقم الموبايل" required />
+            <input id="cashier-amount" type="number" step="0.01" placeholder="قيمة الفاتورة (اختياري)" />
+            <div class="btn-row">
+              <button id="btn-lookup-customer" type="button" class="btn-outline">بحث عن العميل</button>
+              <button id="btn-add-stamp" type="submit" class="btn-primary">إضافة ختم</button>
+              <button id="btn-redeem-reward" type="button" class="btn-gold">صرف هدية</button>
+            </div>
+          </form>
+
+          <div id="cashier-customer-preview" class="preview-box hidden"></div>
+          <p id="cashier-msg" class="status-msg"></p>
+        </div>
+
+        <!-- تغيير كلمة السر للحساب الحالي -->
+        <div class="card">
+          <h3>تغيير كلمة السر</h3>
+          <form id="change-pass-form" class="stack-form">
+            <input id="old-pass-input" type="password" placeholder="كلمة السر الحالية" required />
+            <input id="new-pass-input" type="password" placeholder="كلمة السر الجديدة (4 أحرف/أرقام فأكثر)" required />
+            <button type="submit" class="btn-secondary">حفظ كلمة السر الجديدة</button>
+          </form>
+          <p id="change-pass-msg" class="status-msg"></p>
+        </div>
+
+        <!-- لوحة المدير: تظهر للأدمن فقط ومخفية عن الموظف -->
+        <div id="admin-only-section" class="hidden">
+          <div class="card">
+            <h3>إحصائيات الإدارة والعملاء</h3>
+            <div class="admin-stats-grid" id="admin-stats-grid"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>الموبايل</th>
+                    <th>الكود</th>
+                    <th>الأختام</th>
+                    <th>الهدايا</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>إعدادات موقع المعرض ونطاق 100 متر</h3>
+            <form id="geofence-form" class="stack-form">
+              <input id="geo-lat" type="number" step="any" placeholder="خط العرض (Latitude)" required />
+              <input id="geo-lng" type="number" step="any" placeholder="خط الطول (Longitude)" required />
+              <input id="geo-radius" type="number" step="1" placeholder="النطاق بالأمتار (الافتراضي 100)" required />
+              <input id="geo-goal" type="number" step="1" placeholder="عدد الأختام المطلوبة للهدية (الافتراضي 4)" required />
+              <button type="submit" class="btn-primary">حفظ إعدادات الموقع والهدية</button>
+            </form>
+            <p id="geo-save-msg" class="status-msg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
